@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FERUM · The World Atlas of Code: Rust</title>
+<meta name="description" content="Explore the 26 districts of FERUM, the mechanical world of Code: Rust. Follow a freight route from the heights to the delta or find what lies beneath it.">
+<meta name="theme-color" content="#0b1319">
+<link rel="icon" href="fe.svg">
+<link rel="preload" href="images/south.webp" as="image">
+<link rel="preload" href="type/title.ttf" as="font" type="font/ttf" crossorigin>
+<link href="atlas.css" rel="stylesheet">
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<svg class="store" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="relief" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="districts" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
+<symbol id="freight" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M12 3v8M8 18l-3 3m11-3 3 3M8.5 14.5h.6m5.8 0h.6M9 21h6"/></symbol>
+<symbol id="rust" viewBox="0 0 24 24"><path d="M12 21C3 21-1 10 6 5c7-5 16 0 15 7-1 8-13 9-14 1-1-6 8-8 9-2 1 4-5 5-5 1m2 6-2 4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M1 12h4m14 0h4M12 1v4m0 14v4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m0 0M15 20v-5h5"/></symbol>
+<symbol id="spin" viewBox="0 0 24 24"><path d="M12 16c-6 0-10-1.6-10-4s4-4 10-4 10 1.6 10 4q0 2.2-4 3.2M9 12.7l3.5 3.3L9 19.3M12 8V4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5" stroke-width="2.2"/></symbol>
+<symbol id="night" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4 19 12 6.5 20z" fill="currentColor"/></symbol>
+<symbol id="view" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 16l6-6 5 5 3-3 6 6"/><circle cx="15.7" cy="8" r="1.4"/></symbol>
+</defs></svg>
+<main id="atlas" aria-label="FERUM world atlas">
+<div id="sky"></div><div class="plate"></div>
+<div id="viewport" tabindex="0" role="region" aria-label="Interactive terrain. Drag to orbit, scroll to zoom or use the map controls.">
+ <div id="shadow"></div><img id="still" src="images/south.webp" alt="The FERUM relief, from the western archipelago to the eastern peaks and the southern delta" draggable="false">
+ <canvas id="map" aria-hidden="true"></canvas>
+ <canvas id="flat" hidden aria-hidden="true"></canvas>
+</div>
+<div id="pins"></div><div id="hover" hidden></div>
+<header>
+ <button id="brand" aria-label="FERUM · Return to the regional view">
+  <span class="ip"><b></b> CODE<span>:</span> RUST</span>
+  <span class="word">FERUM</span>
+  <span class="atlasname">World Atlas</span>
+ </button>
+ <div class="utility metal">
+  <button data-icon="night" id="lighting" aria-label="Switch to night"></button>
+  <button data-icon="pause" id="motion" aria-label="Pause motion"></button>
+  <button data-icon="info" id="infoBtn" aria-label="Atlas guide"></button>
+  <button data-icon="expand" id="full" aria-label="Full screen"></button>
+ </div>
+</header>
+<div id="right">
+ <button id="compass" aria-label="North up, overhead view" title="Overhead view">
+ <svg width="76" height="76" viewBox="0 0 84 84" aria-hidden="true">
+  <circle cx="42" cy="42" r="40" fill="#091319cd" stroke="#c7995d" stroke-width=".8"/>
+  <circle cx="42" cy="42" r="36" stroke="#e1c298" fill="none" stroke-width="3" stroke-dasharray=".88 3.832"/>
+  <g id="rose"><text x="42" y="22" fill="#f6d09c" font-size="13" font-family="Mono" text-anchor="middle" stroke="none">N</text><path d="M42 25 50 46 42 42 34 46Z" fill="#ffc97f"/><path d="M42 63 50 46 42 50 34 46Z" fill="#63858c"/><circle cx="42" cy="46" r="1.9" fill="#f2e8db"/></g>
+ </svg></button>
+ <div class="metal zoom">
+ <button id="inc" data-icon="plus" aria-label="Zoom in"></button><button id="dec" data-icon="minus" aria-label="Zoom out"></button>
+ <button id="home" data-icon="reset" aria-label="Reset view"></button><button id="rotate" data-icon="spin" aria-label="Orbit automatically" aria-pressed="false"></button>
+ </div>
+</div>
+<div id="legend" hidden></div>
+<section id="readout" class="metal" hidden aria-live="polite">
+ <button class="dismiss" id="unfocus" data-icon="close" aria-label="Return to the atlas"></button>
+ <small id="kind"></small>
+ <h2 id="place"></h2><p id="story"></p>
+ <div class="actions"><button id="nearby">Street level</button><button id="special">Ride the lift</button><button id="prev">Prev</button><button id="next">Next</button></div>
+</section>
+<button id="street" class="metal" aria-label="Open four street-level scenes"><img src="images/lift.webp" alt=""><span><small>04 SCENES</small>Street level</span><i data-icon="view"></i></button>
+<nav class="metal" aria-label="Map layers">
+ <button data-icon="relief" data-mode="map" aria-pressed="true">Relief</button>
+ <button data-icon="districts" data-mode="borders" aria-pressed="false">Districts</button>
+ <button data-icon="freight" data-mode="freight" aria-pressed="false">Freight</button>
+ <button data-icon="rust" data-mode="rust" aria-pressed="false">Rust</button>
+</nav>
+<div id="guide"><span id="hint" role="status">Preparing 3D terrain</span><span class="fine">26 districts</span></div>
+<noscript>This atlas uses JavaScript for the 3D controls. The regional view is shown above.</noscript>
+</main>
+<dialog id="guidebook" class="metal">
+<button data-icon="close" aria-label="Close guide" class="dismiss"></button>
+<small>CODE: RUST &nbsp;/&nbsp; FIELD GUIDE</small><h2>Inside FERUM</h2>
+<p>In 1951, a patent lottery changed the course of invention. Here, mechanical engineering advanced as far as computing did in our world.</p>
+<p>The capital, four major cities, eight midsize cities and thirteen towns share a network of railways, waterways and suspended lines. Choose a settlement to move closer. If motion starts paused, select Play to bring the machinery to life.</p>
+<div id="instructions">
+<p><b>Orbit</b> Drag with one finger or the left mouse button. Select the compass for an overhead view.</p>
+<p><b>Zoom and pan</b> Pinch or scroll to zoom. Use two fingers or right-drag to pan.</p>
+<p><b>Keys</b> Arrow keys orbit. Shift and arrows pan. Use + / − to zoom, H to return home and Space to pause.</p>
+</div>
+<p><b>Rust</b> Find three carvings across the map. Their makers remain unknown.</p>
+<footer>Code: Rust created by Chris Brown.<br>First contributor, Jennifer Doudney (nxtJ3N).<br>Landmarks are enlarged for the atlas.</footer>
+</dialog>
+<dialog id="gallery">
+<div id="blur"></div><img id="art" alt="">
+<div class="gbar"><small>FERUM &nbsp; / &nbsp; STREET LEVEL</small><button class="metal" data-icon="close" aria-label="Back to the atlas"></button></div>
+<div class="leaf"><small id="part"></small><h2 id="head"></h2><p id="copy"></p></div>
+<div id="scenes" role="group" aria-label="Street scenes"></div>
+</dialog>
+</body></html>
